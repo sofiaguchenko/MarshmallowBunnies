@@ -43,7 +43,7 @@ The highest accuracy was observed for Romance (73.2%) and Children's Books (68.2
 
 The confusion matrix revealed systematic errors between visually similar genres. For example, 127 History covers were classified as Biographies & Memoirs.
 
-![CLIP Genre Classification Confusion Matrix](output_19_0.png)
+![CLIP Genre Classification Confusion Matrix](phase1_figures/output_19_0.png)
 
 These findings suggest that CLIP recognizes genre-related visual patterns, but that similarities in cover design can lead to confusion.
 
@@ -58,7 +58,7 @@ Among 500 History covers, the face detector identified faces in 33 images.
 - With a detected face, 54.5% were predicted as Biographies & Memoirs.
 - Without a detected face, 23.3% were predicted as Biographies & Memoirs.
 
-![Face Presence and Genre Confusion](output_26_0.png)
+![Face Presence and Genre Confusion](phase1_figures/output_26_0.png)
 
 The results show an association between detected faces and Biography predictions. However, face detection is imperfect, and this experiment does not establish a causal relationship.
 
@@ -75,7 +75,7 @@ We calculated average grayscale brightness and divided the 500 Romance covers in
 | Bright | 10.4% |
 | Brightest | 4.0% |
 
-![Romance Cover Brightness and Thriller Predictions](output_31_0.png)
+![Romance Cover Brightness and Thriller Predictions](phase1_figures/output_31_0.png)
 
 The darkest Romance covers were 5.8 times as likely to receive Thriller predictions as the brightest covers.
 
@@ -96,11 +96,11 @@ Changing the prompts altered **1,199 out of 3,000 predictions (39.97%)**.
 
 Descriptive prompts improved classification accuracy for History and Science Fiction & Fantasy, but reduced performance for several other genres.
 
-![Genre Accuracy Comparison](output_38_1.png)
+![Genre Accuracy Comparison](phase1_figures/output_38_1.png)
 
 A particularly interesting result was the increase in History predictions from 486 with neutral prompts to 1,168 with descriptive prompts.
 
-![Changes in Genre Predictions](output_40_1.png)
+![Changes in Genre Predictions](phase1_figures/output_40_1.png)
 
 This indicates that CLIP is highly sensitive to prompt wording. More detailed descriptions do not necessarily improve overall classification performance and can shift predictions strongly toward particular genres.
 
@@ -115,7 +115,7 @@ We examined how individual predictions changed after switching to descriptive pr
 | New errors from descriptive prompts | 575 |
 | Incorrect with both prompts | 856 |
 
-![Impact of Descriptive Prompts](output_42_2.png)
+![Impact of Descriptive Prompts](phase1_figures/output_42_2.png)
 
 Although descriptive prompts corrected 274 previous errors, they introduced 575 new errors.
 
