@@ -30,6 +30,13 @@ In each phase, one pair conducts the analysis with Generative AI assistance, whi
 | Sofiia Guchenko      | k12148479  |
 | Milana Koval         | k12148486  |
 
+### Research Track Allocation
+
+| Pair   | Members                             | Phase I    | Phase II   |
+|--------|-------------------------------------|------------|------------|
+| Pair A | Milana Koval, Sofiia Guchenko       | AI-aided   | Human-only |
+| Pair B | Daryna Vorona, Vladyslav Kravchenko | Human-only | AI-aided   |
+
 ## Model & Dataset
 
 |                                | Details                                                                                               |
@@ -110,30 +117,90 @@ Our goal is to connect the observable behavior of CLIP with its internal represe
 
 ### Key findings from human-only pair
 
-- Book genres exhibit partial separation in the embedding space, but substantial overlap remains.
-- Genre separability generally improves across the 12 transformer layers, particularly in the later layers.
-- Both History–Biography and Romance–Thriller classification errors are associated with reduced similarity to the true genre.
-- The final visual projection affects these two confusion patterns differently.
-- Genre centroid similarity is strongly associated with systematic classification confusion.
+- Book genres exhibit partial separation in the embedding space,
+  but substantial overlap remains.
+- The first two principal components explain only 8.48% of the
+  variance in the final image embeddings.
+- Genre separability generally improves across the 12 transformer
+  layers, with the strongest separation appearing in later layers.
+- Genre centroid similarity is strongly associated with mutual
+  classification confusion (Pearson r = 0.8594,
+  Spearman ρ = 0.7632).
+- History–Biography and Romance–Thriller errors exhibit different
+  geometric patterns.
+- The final visual projection modifies these two confusion patterns
+  differently.
 
-These findings connect the classification behavior observed in Phase I with the geometry of CLIP's internal representations, without establishing causal relationships.
+These findings connect the classification behavior observed in
+Phase I with the geometry of CLIP's internal representations,
+without establishing causal relationships.
 
 ### Key findings from AI-aided pair
 
-The experiments extend the original six-genre benchmark with an additional balanced sample covering all 30 BookCover30 genres.
+- The experiments extend the six-genre benchmark with an additional
+  balanced sample covering all 30 BookCover30 genres.
+- OCR-based text masking reduces neutral-prompt accuracy from
+  61.10% to 53.73% on the six-genre benchmark.
+- Prompt ensembling reduces the masking-related accuracy drop
+  from 7.37 to 3.50 percentage points on the six-genre benchmark.
+- Mean 10-nearest-neighbor genre purity decreases from 55.24%
+  to 45.15% after text masking.
+- Visual feature analysis and semantic concept directions reveal
+  associations with common cover-design conventions.
+- Patch-level saliency reveals genre-specific differences rather
+  than a universal spatial pattern of classification errors.
 
-On the six-genre benchmark, OCR-based text masking reduced neutral-prompt accuracy from **61.10% to 53.73%**. Prompt ensembling reduced the masking-related accuracy drop from 7.37 to 3.50 percentage points.
+These findings highlight the relationship between visual and textual
+information, prompt formulation, and CLIP's learned representations.
 
-These results suggest that cover text contributes to CLIP's classification behavior and that prompt ensembling can improve robustness to text masking.
+## Comparative Analysis and Final Findings
+
+The two phases provide complementary perspectives on CLIP's
+zero-shot classification behavior.
+
+| Phase    | Research focus                                                                                       |
+|----------|------------------------------------------------------------------------------------------------------|
+| Phase I  | Observable model behavior, systematic errors, visual stereotypes, prompt sensitivity, and confidence |
+| Phase II | Internal representations, layer-wise evolution, image-text relationships, and model interpretability |
+
+The combined analysis demonstrates that:
+
+- CLIP learns meaningful genre-related representations,
+  but substantial overlap between genres remains.
+- Systematic classification errors are strongly associated
+  with the geometry of learned image representations.
+- Visual characteristics and cover text contribute to
+  classification behavior.
+- Predictions remain sensitive to prompt formulation,
+  and high confidence does not guarantee correctness.
+- Representation analysis and input-level interpretability
+  provide complementary insights into model behavior.
+
+The results suggest that CLIP captures genre-related information
+alongside common visual and textual conventions, rather than
+demonstrating human-like understanding of literary genres.
+
+### Final Research Report
+
+The final report integrates the findings of both pairs,
+connects Phase I observations with Phase II representation
+analysis, and discusses methodological limitations and
+the role of Generative AI in the research process.
+
+**[Read the complete comparative analysis and final research report](reports/Report_phase2-comparative-analysis.md)**
 
 ## Analysis notebooks and reports
+
+### Final Project Report
+
+- [Comparative Analysis and Final Research Findings](reports/Report_phase2-comparative-analysis.md) — **Start Here:** The final synthesis of both research phases and both pairs, including experimental results, methodological comparisons, limitations, and overall conclusions.
 
 ### Phase I — Model Behavior
 
 - [AI-aided pair notebook](notebooks/phase1-ai-aided-pair.ipynb) — AI-assisted analysis.
 - [Human-only pair notebook](notebooks/phase1-human-only.ipynb) — local CLIP evaluation and prompt comparison.
 - [Research report](reports/Report_phase1-ai-aided-pair.md) — complete report for the AI-assisted run.
-- [Phase I progress report](notebooks/phase1-progress-report.ipynb) — **Start Here:** The unified Phase I progress update combining AI and human-only insights.
+- [Phase I progress report](notebooks/phase1-progress-report.ipynb) — the unified Phase I progress update combining AI and human-only insights.
 - [Figures](reports/phase1_figures/)
 - [Interactive dashboard](dashboard/dashboard.py)
 
@@ -171,7 +238,10 @@ MarshmallowBunnies/
 ├── outputs/
 ├── reports/
 │   ├── phase1_figures/
-│   └── phase2_figures/
+│   ├── phase2_figures/
+│   ├── Report_phase1-ai-aided-pair.md
+│   ├── Report_phase2-human-only-pair.md
+│   └── Report_phase2-comparative-analysis.md
 ├── phase2-ai-assisted/
 │   ├── ai-interactions/
 │   ├── app/
