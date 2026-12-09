@@ -33,7 +33,7 @@ In each phase, one pair conducts the analysis with Generative AI assistance, whi
 ### Research Track Allocation
 
 | Pair   | Members                             | Phase I    | Phase II   |
-|--------|-------------------------------------|------------|------------|
+| ------ | ----------------------------------- | ---------- | ---------- |
 | Pair A | Milana Koval, Sofiia Guchenko       | AI-aided   | Human-only |
 | Pair B | Daryna Vorona, Vladyslav Kravchenko | Human-only | AI-aided   |
 
@@ -159,7 +159,7 @@ The two phases provide complementary perspectives on CLIP's
 zero-shot classification behavior.
 
 | Phase    | Research focus                                                                                       |
-|----------|------------------------------------------------------------------------------------------------------|
+| -------- | ---------------------------------------------------------------------------------------------------- |
 | Phase I  | Observable model behavior, systematic errors, visual stereotypes, prompt sensitivity, and confidence |
 | Phase II | Internal representations, layer-wise evolution, image-text relationships, and model interpretability |
 
@@ -187,13 +187,13 @@ connects Phase I observations with Phase II representation
 analysis, and discusses methodological limitations and
 the role of Generative AI in the research process.
 
-**[Read the complete comparative analysis and final research report](reports/Report_phase2-comparative-analysis.md)**
+**[Read the complete comparative analysis and final research report](reports/Phase2_ComparativeAnalysis.md)**
 
 ## Analysis notebooks and reports
 
 ### Final Project Report
 
-- [Comparative Analysis and Final Research Findings](reports/Report_phase2-comparative-analysis.md) — **Start Here:** The final synthesis of both research phases and both pairs, including experimental results, methodological comparisons, limitations, and overall conclusions.
+- [Comparative Analysis and Final Research Findings](reports/Phase2_ComparativeAnalysis.md) — **Start Here:** The final synthesis of both research phases and both pairs, including experimental results, methodological comparisons, limitations, and overall conclusions.
 
 ### Phase I — Model Behavior
 
@@ -232,23 +232,28 @@ the role of Generative AI in the research process.
 ```text
 MarshmallowBunnies/
 ├── ai-interactions/
+│   ├── ai_reflection_midpoint.md
+│   ├── phase1-ai-interactions.md
+│   └── phase2-ai-interactions.md
 ├── dashboard/
 ├── data/
 ├── notebooks/
+│   ├── phase1-ai-aided-pair.ipynb
+│   ├── phase1-human-only.ipynb
+│   ├── phase1-progress-report.ipynb
+│   └── phase2-human-only-pair.ipynb
 ├── outputs/
-├── reports/
-│   ├── phase1_figures/
-│   ├── phase2_figures/
-│   ├── Report_phase1-ai-aided-pair.md
-│   ├── Report_phase2-human-only-pair.md
-│   └── Report_phase2-comparative-analysis.md
 ├── phase2-ai-assisted/
-│   ├── ai-interactions/
 │   ├── app/
 │   ├── notebooks/
 │   ├── outputs/
 │   └── src/
-├── ai_reflection_midpoint.md
+├── reports/
+│   ├── phase1_figures/
+│   ├── phase2_figures/
+│   ├── Phase2_ComparativeAnalysis.md
+│   ├── Report_phase1-ai-aided-pair.md
+│   └── Report_phase2-human-only-pair.md
 ├── README.md
 ├── requirements.txt
 ├── team-info.json
