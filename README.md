@@ -39,13 +39,14 @@ In each phase, one pair conducts the analysis with Generative AI assistance, whi
 
 ## Model & Dataset
 
-|                                | Details                                                                                               |
-| ------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| **Model**                      | [CLIP ViT-B/32](https://huggingface.co/openai/clip-vit-base-patch32) (`openai/clip-vit-base-patch32`) |
-| **Task**                       | Zero-shot image classification                                                                        |
-| **Dataset**                    | BookCover30                                                                                           |
-| **Subset**                     | 3,000 book covers across 6 genres                                                                     |
-| **Additional Phase II subset** | 3,000 book covers across all 30 genres (AI-aided pair)                                                |
+|                                    | Details                                                                                               |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| **Model**                          | [CLIP ViT-B/32](https://huggingface.co/openai/clip-vit-base-patch32) (`openai/clip-vit-base-patch32`) |
+| **Task**                           | Zero-shot image classification                                                                        |
+| **Dataset**                        | BookCover30                                                                                           |
+| **Main benchmark**                 | 3,000 book covers across 6 genres (500 per genre)                                                     |
+| **Phase I — Human-only benchmark** | 5,700 book covers across all 30 genres                                                                |
+| **Phase II — AI-aided benchmark**  | 3,000 book covers across all 30 genres (100 per genre)                                                |
 
 CLIP compares image representations with text descriptions of genres to predict the most likely category without additional model training.
 
@@ -84,9 +85,9 @@ The human-only notebook evaluates CLIP locally on the BookCover30 subset.
 
 The main results from the local run were:
 
-- neutral prompt accuracy: 0.3247 (**32.47%**)
-- descriptive prompt accuracy: 0.3342 (**33.42%**)
-- prediction changes between prompt styles: 2613 examples
+- Neutral prompt accuracy: **32.47%**
+- Descriptive prompt accuracy: **33.42%**
+- Prediction changes between prompt styles: **2,613 examples (45.84%)**
 
 This means that prompt wording has a strong impact on model behavior: many examples changed prediction when the text prompt was reformulated. At the same time, the difference in overall accuracy between the two prompt styles is modest, which suggests that prompt engineering alone does not guarantee a large gain in performance.
 
@@ -169,8 +170,8 @@ The combined analysis demonstrates that:
   but substantial overlap between genres remains.
 - Systematic classification errors are strongly associated
   with the geometry of learned image representations.
-- Visual characteristics and cover text contribute to
-  classification behavior.
+- Visual characteristics are associated with classification behavior,
+  and masking text-containing regions changes predictions.
 - Predictions remain sensitive to prompt formulation,
   and high confidence does not guarantee correctness.
 - Representation analysis and input-level interpretability
@@ -191,9 +192,11 @@ the role of Generative AI in the research process.
 
 ## Analysis notebooks and reports
 
-### Final Project Report
+### Final Project Report and Presentation
 
 - [Comparative Analysis and Final Research Findings](reports/Phase2_ComparativeAnalysis.md) — **Start Here:** The final synthesis of both research phases and both pairs, including experimental results, methodological comparisons, limitations, and overall conclusions.
+
+- [Final Presentation (PDF)](Marshmallow_Bunnies_Final_Presentation.pdf) — Final slide deck summarizing the research methodology, key findings from both phases, and GenAI reflection.
 
 ### Phase I — Model Behavior
 
@@ -225,18 +228,19 @@ the role of Generative AI in the research process.
 
 - [Phase I AI interaction log](ai-interactions/phase1-ai-interactions.md)
 - [Midpoint AI reflection](ai_reflection_midpoint.md)
-- [Phase II AI interaction log](phase2-ai-assisted/ai-interactions/phase2-ai-interactions.md)
+- [Phase II AI interaction log](ai-interactions/phase2-ai-interactions.md)
 
 ## Repository Structure
 
 ```text
 MarshmallowBunnies/
 ├── ai-interactions/
-│   ├── ai_reflection_midpoint.md
 │   ├── phase1-ai-interactions.md
 │   └── phase2-ai-interactions.md
 ├── dashboard/
+│   └── dashboard.py
 ├── data/
+│   └── clip_predictions.csv
 ├── notebooks/
 │   ├── phase1-ai-aided-pair.ipynb
 │   ├── phase1-human-only.ipynb
@@ -245,15 +249,29 @@ MarshmallowBunnies/
 ├── outputs/
 ├── phase2-ai-assisted/
 │   ├── app/
+│   │   └── streamlit_app.py
 │   ├── notebooks/
+│   │   ├── 01_visual_and_ocr_features.ipynb
+│   │   ├── 02_prompt_ladder_eval.ipynb
+│   │   ├── 03_stereotype_analysis.ipynb
+│   │   └── 04_model_internals_and_salience.ipynb
 │   ├── outputs/
+│   │   ├── figures/
+│   │   ├── phase2_predictions.parquet
+│   │   └── visual_features.parquet
 │   └── src/
+│       ├── clip_eval.py
+│       ├── paths.py
+│       └── visual_features.py
 ├── reports/
 │   ├── phase1_figures/
 │   ├── phase2_figures/
 │   ├── Phase2_ComparativeAnalysis.md
 │   ├── Report_phase1-ai-aided-pair.md
 │   └── Report_phase2-human-only-pair.md
+├── .gitignore
+├── ai_reflection_midpoint.md
+├── Marshmallow_Bunnies_Final_Presentation.pdf
 ├── README.md
 ├── requirements.txt
 ├── team-info.json
